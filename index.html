@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <title>PENDATAAN PEMBARUAN DATA EMAIL  PEGAWAI - BKPSDM Sumba Barat Daya</title>
+  <style>
+    /* Mengatur latar belakang dan font utama */
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background-color: #f0f4f8;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Membuat tampilan seperti kartu (card) di tengah */
+    .container {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 450px;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      box-sizing: border-box;
+    }
+
+    /* Pengaturan Header dan Logo */
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .header img {
+      max-width: 80px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 1.2rem;
+      color: #1a202c;
+      margin: 0 0 5px 0;
+      font-weight: 700;
+    }
+    .header h2 {
+      font-size: 1rem;
+      color: #4a5568;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    /* Pengaturan Form Input */
+    .form-group { 
+      margin-bottom: 15px; 
+    }
+    label { 
+      display: block; 
+      margin-bottom: 6px; 
+      font-weight: 600;
+      color: #2d3748;
+      font-size: 0.9rem;
+    }
+    input { 
+      width: 100%; 
+      padding: 10px 12px; 
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3182ce;
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+    }
+    input::placeholder {
+      color: #a0aec0;
+    }
+
+    /* Pengaturan Tombol */
+    button { 
+      width: 100%;
+      padding: 12px; 
+      background-color: #3182ce;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #2b6cb0;
+    }
+
+    /* Pengaturan Pesan (Berhasil/Gagal) */
+    .message { 
+      margin-top: 15px; 
+      text-align: center;
+      font-weight: 600; 
+      font-size: 0.9rem;
+      padding: 10px;
+      border-radius: 6px;
+      display: none; /* Disembunyikan secara default */
+    }
+    .success {
+      display: block;
+      background-color: #c6f6d5;
+      color: #22543d;
+    }
+    .error {
+      display: block;
+      background-color: #fed7d7;
+      color: #742a2a;
+    }
+    .loading {
+      display: block;
+      background-color: #e2e8f0;
+      color: #4a5568;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://static.wikia.nocookie.net/logopedia/images/4/47/Sumba_Barat_Daya.png/revision/latest?cb=20190918180706" alt="Logo BKPSDM Sumba Barat Daya">
+      <h1>BKPSDM SUMBA BARAT DAYA</h1>
+      <h2>PENDATAAN PEMBARUAN DATA EMAIL  PEGAWAI</h2>
+    </div>
+
+    <form id="pegawaiForm"> 
+      <div class="form-group">
+        <label for="nama">Nama *</label>
+        <input type="text" id="nama" placeholder="Masukkan Nama Lengkap" required>
+      </div>
+      <div class="form-group">
+        <label for="nip">NIP *</label>
+        <input type="number" id="nip" placeholder="Masukkan 18 Digit NIP" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" placeholder="contoh@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="unit">Unit Kerja *</label>
+        <input type="text" id="unit" placeholder="Masukkan Unit Kerja" required>
+      </div>
+      <div class="form-group">
+        <label for="jabatan">Jabatan *</label>
+        <input type="text" id="jabatan" placeholder="Masukkan Jabatan" required>
+      </div>
+      <button type="submit">Simpan Data</button>
+    </form>
+    
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('pegawaiForm');
+    const messageDiv = document.getElementById('message');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Mencegah refresh halaman
+      
+      // Tampilkan status loading
+      messageDiv.textContent = 'Menyimpan data...';
+      messageDiv.className = 'message loading';
+
+      // Ambil data dari form
+      const nama   = document.getElementById('nama').value;
+      const nip    = document.getElementById('nip').value;
+      const email  = document.getElementById('email').value;
+      const unit   = document.getElementById('unit').value;
+      const jabatan= document.getElementById('jabatan').value;
+      
+      // Panggil Apps Script untuk menambah data
+      google.script.run
+        .withSuccessHandler(() => {
+          messageDiv.textContent = 'Data berhasil disimpan! Silakan tunggu hingga proses pembaharuan email selesai. Jika belum memiliki akun my ASN segera lakukan reset password untuk membuat akun MyASN melalui https://asndigital.bkn.go.id/ ';
+          messageDiv.className = 'message success';
+          form.reset(); // Bersihkan form
+          
+          // Hilangkan pesan setelah 4 detik
+          setTimeout(() => {
+            messageDiv.style.display = 'none';
+          }, 15000);
+        })
+        .withFailureHandler(err => {
+          messageDiv.textContent = 'Gagal menyimpan: ' + err.message;
+          messageDiv.className = 'message error';
+        })
+        .tambahData(nama, nip, email, unit, jabatan);
+    });
+  </script>
+</body>
+</html>
